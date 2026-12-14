@@ -1,7 +1,7 @@
 # FoodRescue AI — Save Food, Feed People
 
 ## Public and Admin dashboards
-
+DEPLOYMENT LINK: https://foodrescue-ai-five.vercel.app/
 - Public impact and discovery page: `http://127.0.0.1:5500/public.html`
 - Admin dashboard: `http://127.0.0.1:5500/dashboards/admin.html`
 
