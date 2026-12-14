@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Public Impact — FoodRescue AI</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <link href="css/platform.css" rel="stylesheet">
+</head>
+<body class="public-page">
+  <header class="public-hero text-center">
+    <p class="dashboard-overline text-white">COMMUNITY FOOD RESCUE</p>
+    <h1>Available food. Real local impact.</h1>
+    <p>Browse publicly available donations and verified community organizations.</p>
+  </header>
+  <main class="public-shell">
+    <div class="public-toolbar">
+      <input class="form-control" data-donation-search placeholder="Search location">
+      <select class="form-select" data-category>
+        <option value="">All categories</option>
+        <option value="prepared_meals">Prepared meals</option>
+        <option value="bakery">Bakery</option>
+        <option value="produce">Produce</option>
+        <option value="dairy">Dairy</option>
+        <option value="packaged">Packaged food</option>
+        <option value="other">Other</option>
+      </select>
+      <button class="btn btn-forest" data-donation-refresh>Search</button>
+      <a class="btn btn-outline-success ms-auto" href="login.html">Log in</a>
+      <a class="btn btn-outline-success" href="register.html">Register</a>
+    </div>
+    <section>
+      <div class="impact-grid">
+        <article class="impact-card"><span>Completed rescues</span><strong data-impact-completed>0</strong></article>
+        <article class="impact-card"><span>NGOs helped</span><strong data-impact-ngos>0</strong></article>
+        <article class="impact-card"><span>Active volunteers</span><strong data-impact-volunteers>0</strong></article>
+        <article class="impact-card"><span>Food rescued</span><strong data-impact-quantity>0</strong></article>
+        <article class="impact-card"><span>Estimated meals*</span><strong data-impact-meals>0</strong></article>
+      </div>
+      <small class="text-muted" data-meals-formula></small>
+    </section>
+    <section class="mt-4">
+      <h2>Available donations</h2>
+      <div class="public-grid" data-donations></div>
+    </section>
+    <section class="mt-5">
+      <h2>Community NGOs</h2>
+      <div class="public-grid" data-ngos></div>
+    </section>
+  </main>
+  <script src="js/runtime-config.js?v=20261212"></script>
+  <script src="js/config.js?v=20261212"></script>
+  <script src="js/api.js?v=20261212"></script>
+  <script src="js/public.js"></script>
+</body>
+</html>

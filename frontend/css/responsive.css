@@ -1,0 +1,300 @@
+@media (max-width: 1199.98px) {
+  .hero-grid {
+    gap: 38px;
+  }
+
+  .impact-layout,
+  .why-layout {
+    gap: 55px;
+  }
+
+  .footer-main {
+    gap: 35px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .site-nav {
+    min-height: 72px;
+  }
+
+  .site-nav .navbar-collapse {
+    padding: 13px 0 18px;
+  }
+
+  .site-nav .navbar-nav {
+    align-items: flex-start !important;
+    gap: 0;
+  }
+
+  .site-nav .nav-link {
+    padding: 8px 0 !important;
+  }
+
+  .nav-actions {
+    justify-content: flex-start;
+    padding-top: 10px;
+  }
+
+  .hero-section {
+    padding-top: 52px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr 0.86fr;
+    gap: 25px;
+  }
+
+  .hero-visual {
+    min-height: 380px;
+  }
+
+  .hero-sticker {
+    right: -2px;
+  }
+
+  .section-space {
+    padding-top: 78px;
+    padding-bottom: 78px;
+  }
+
+  .role-image {
+    height: 185px;
+  }
+
+  .impact-layout,
+  .why-layout {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+  }
+
+  .why-photo,
+  .why-photo img {
+    min-height: 405px;
+    height: 405px;
+  }
+
+  .footer-main {
+    grid-template-columns: 1.4fr repeat(3, 1fr);
+    gap: 22px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .hero-section {
+    padding-top: 38px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .hero-copy {
+    max-width: 650px;
+    padding: 8px 0 0;
+  }
+
+  .hero-copy h1 {
+    max-width: 540px;
+    font-size: clamp(43px, 10vw, 62px);
+  }
+
+  .hero-lead {
+    font-size: 15px;
+  }
+
+  .hero-visual {
+    width: min(100%, 520px);
+    min-height: 390px;
+    margin: 0 auto;
+  }
+
+  .hero-image-frame {
+    inset: 0 27px 26px 8px;
+    border-radius: 46% 46% 25px 25px;
+  }
+
+  .hero-sticker {
+    right: 0;
+    bottom: 61px;
+  }
+
+  .hero-caption {
+    right: 18px;
+  }
+
+  .hero-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .hero-audience {
+    gap: 14px;
+  }
+
+  .intro-strip-inner {
+    align-items: flex-start;
+  }
+
+  .section-space {
+    padding-top: 68px;
+    padding-bottom: 68px;
+  }
+
+  .section-heading {
+    margin-bottom: 32px;
+  }
+
+  .steps-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .step-card {
+    min-height: 0;
+    padding: 24px;
+  }
+
+  .step-icon {
+    margin-bottom: 19px;
+  }
+
+  .section-heading-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .section-heading-row > p {
+    margin-bottom: 0;
+  }
+
+  .role-image {
+    height: 190px;
+  }
+
+  .impact-layout,
+  .why-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .impact-layout {
+    gap: 35px;
+  }
+
+  .impact-metrics {
+    padding: 19px 22px;
+  }
+
+  .why-layout {
+    gap: 41px;
+  }
+
+  .why-photo,
+  .why-photo img {
+    width: min(100%, 490px);
+    min-height: 370px;
+    height: 370px;
+    margin: 0 auto;
+  }
+
+  .why-photo-label {
+    right: 0;
+  }
+
+  .closing-cta-inner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 26px;
+    padding-top: 54px;
+    padding-bottom: 54px;
+  }
+
+  .cta-decoration {
+    right: -5%;
+    bottom: -87px;
+    font-size: 230px;
+  }
+
+  .footer-main {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 33px 25px;
+    padding-top: 44px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .page-hero {
+    padding: 57px 0;
+  }
+}
+
+@media (max-width: 479.98px) {
+  .brand-name {
+    font-size: 18px;
+  }
+
+  .hero-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .hero-visual {
+    min-height: 325px;
+  }
+
+  .hero-sticker {
+    right: -5px;
+    bottom: 50px;
+    padding: 10px 13px 10px 10px;
+  }
+
+  .hero-audience {
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .intro-strip-inner {
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .section-heading h2,
+  .section-heading-row h2,
+  .why-copy h2 {
+    font-size: 34px;
+  }
+
+  .role-image {
+    height: 170px;
+  }
+
+  .why-photo,
+  .why-photo img {
+    min-height: 310px;
+    height: 310px;
+  }
+
+  .impact-metric strong {
+    font-size: 22px;
+  }
+
+  .footer-main {
+    gap: 28px 15px;
+  }
+
+  .footer-bottom {
+    font-size: 9px;
+  }
+}

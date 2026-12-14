@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#153d2b">
+    <meta name="description" content="Manage your restaurant's food donations with FoodRescue AI.">
+    <link rel="icon" href="data:,">
+    <title>Restaurant dashboard — FoodRescue AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="../css/style.css" rel="stylesheet">
+    <link href="../css/restaurant.css" rel="stylesheet">
+    <link href="../css/responsive.css" rel="stylesheet">
+  </head>
+  <body class="restaurant-dashboard">
+    <div class="dashboard-loading" data-dashboard-loading role="status" aria-live="polite">
+      <span class="loading-spinner" aria-hidden="true"></span>
+      <span>Checking your restaurant account...</span>
+    </div>
+
+    <div class="restaurant-app" data-dashboard hidden>
+      <aside class="restaurant-sidebar" data-sidebar>
+        <a class="brand-lockup dashboard-brand" href="../index.html" aria-label="FoodRescue AI home">
+          <span class="brand-mark"><i class="bi bi-recycle" aria-hidden="true"></i></span>
+          <span class="brand-name">FoodRescue<span>AI</span></span>
+        </a>
+        <div class="sidebar-label">RESTAURANT SPACE</div>
+        <nav class="dashboard-nav" aria-label="Restaurant dashboard">
+          <button class="dashboard-nav-link is-active" type="button" data-nav="overview" aria-current="page">
+            <i class="bi bi-grid-1x2" aria-hidden="true"></i><span>Overview</span>
+          </button>
+          <button class="dashboard-nav-link" type="button" data-nav="create">
+            <i class="bi bi-plus-circle" aria-hidden="true"></i><span>Create Donation</span>
+          </button>
+          <button class="dashboard-nav-link" type="button" data-nav="donations">
+            <i class="bi bi-box-seam" aria-hidden="true"></i><span>My Donations</span>
+          </button>
+          <button class="dashboard-nav-link" type="button" data-nav="profile">
+            <i class="bi bi-building" aria-hidden="true"></i><span>Profile</span>
+          </button>
+          <button class="dashboard-nav-link dashboard-logout" type="button" data-logout>
+            <i class="bi bi-box-arrow-right" aria-hidden="true"></i><span>Logout</span>
+          </button>
+        </nav>
+        <div class="sidebar-note">
+          <span class="sidebar-note-icon"><i class="bi bi-heart" aria-hidden="true"></i></span>
+          <p>Good food deserves a good home.</p>
+        </div>
+      </aside>
+      <button class="dashboard-backdrop" type="button" data-sidebar-close aria-label="Close dashboard navigation" hidden></button>
+
+      <div class="restaurant-main">
+        <header class="dashboard-header">
+          <div class="dashboard-header-start">
+            <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-label="Toggle dashboard navigation" aria-expanded="false">
+              <i class="bi bi-list" aria-hidden="true"></i>
+            </button>
+            <div>
+              <p class="dashboard-overline">RESTAURANT DASHBOARD</p>
+              <h1 data-restaurant-name>Restaurant</h1>
+            </div>
+          </div>
+          <div class="dashboard-header-actions">
+            <span class="dashboard-live-label"><span></span> Your food rescue space</span>
+            <button class="header-logout" type="button" data-logout aria-label="Log out">
+              <i class="bi bi-box-arrow-right" aria-hidden="true"></i><span>Log out</span>
+            </button>
+          </div>
+        </header>
+
+        <main class="dashboard-content">
+          <div class="dashboard-welcome">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-dot"></span> A little good goes a long way</p>
+              <h2 data-welcome-heading>Welcome back.</h2>
+              <p>Share surplus food with care. Your donations and their current status are all in one place.</p>
+            </div>
+            <button class="btn btn-forest btn-sm-rounded welcome-create" type="button" data-nav="create">
+              <i class="bi bi-plus-lg me-2" aria-hidden="true"></i>Create donation
+            </button>
+          </div>
+
+          <div class="dashboard-alert" data-dashboard-alert role="status" aria-live="polite" hidden></div>
+
+          <section class="dashboard-view" data-panel="overview">
+            <div class="dashboard-section-heading">
+              <div><p class="dashboard-overline">YOUR IMPACT</p><h2>Donation overview</h2></div>
+              <button class="btn btn-soft dashboard-refresh" type="button" data-refresh>
+                <i class="bi bi-arrow-clockwise me-2" aria-hidden="true"></i>Refresh
+              </button>
+            </div>
+            <div class="dashboard-stats">
+              <article class="stat-card stat-card-total">
+                <span class="stat-icon"><i class="bi bi-box-seam" aria-hidden="true"></i></span>
+                <div><span>Total donations</span><strong data-stat-total>0</strong><small>All donations created</small></div>
+              </article>
+              <article class="stat-card">
+                <span class="stat-icon"><i class="bi bi-clock-history" aria-hidden="true"></i></span>
+                <div><span>Available</span><strong data-stat-available>0</strong><small>Ready for coordination</small></div>
+              </article>
+              <article class="stat-card">
+                <span class="stat-icon stat-icon-orange"><i class="bi bi-box-arrow-up" aria-hidden="true"></i></span>
+                <div><span>Picked up</span><strong data-stat-picked-up>0</strong><small>Recorded as picked up</small></div>
+              </article>
+              <article class="stat-card">
+                <span class="stat-icon stat-icon-soft"><i class="bi bi-check2-circle" aria-hidden="true"></i></span>
+                <div><span>Delivered</span><strong data-stat-delivered>0</strong><small>Recorded as delivered</small></div>
+              </article>
+            </div>
+            <div class="dashboard-section-heading recent-heading">
+              <div><p class="dashboard-overline">LATEST ACTIVITY</p><h2>Recent donations</h2></div>
+              <button class="dashboard-text-action" type="button" data-nav="donations">View all <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></button>
+            </div>
+            <div class="donation-list" data-recent-donations></div>
+            <div class="dashboard-empty" data-recent-empty hidden>
+              <span><i class="bi bi-basket2" aria-hidden="true"></i></span>
+              <h3>Your first donation starts here</h3>
+              <p>Share safe, surplus food and help make it available to your community.</p>
+              <button class="btn btn-forest btn-sm-rounded" type="button" data-nav="create">Create a donation</button>
+            </div>
+          </section>
+
+          <section class="dashboard-view" data-panel="create" hidden>
+            <div class="dashboard-section-heading">
+              <div><p class="dashboard-overline">SHARE WHAT'S GOOD</p><h2 data-form-heading>Create a donation</h2></div>
+              <button class="btn btn-soft" type="button" data-nav="donations">Back to donations</button>
+            </div>
+            <form class="donation-form dashboard-panel" data-donation-form novalidate>
+              <div class="form-section-title"><span>01</span><div><h3>Food details</h3><p>Tell your community what you can share.</p></div></div>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label" for="foodName">Food name</label>
+                  <input class="form-control" id="foodName" name="food_name" maxlength="150" required>
+                  <div class="invalid-feedback">Enter a name for this food.</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="foodCategory">Food category</label>
+                  <select class="form-select" id="foodCategory" name="category" required>
+                    <option value="">Choose a category</option>
+                    <option value="prepared_meals">Prepared meals</option>
+                    <option value="bakery">Bakery</option>
+                    <option value="produce">Produce</option>
+                    <option value="dairy">Dairy</option>
+                    <option value="packaged">Packaged food</option>
+                    <option value="other">Other</option>
+                  </select>
+                  <div class="invalid-feedback">Choose a food category.</div>
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="foodDescription">Description</label>
+                  <textarea class="form-control" id="foodDescription" name="description" maxlength="3000" rows="3" required></textarea>
+                  <div class="invalid-feedback">Add a brief description.</div>
+                </div>
+                <div class="col-sm-6 col-md-4">
+                  <label class="form-label" for="foodQuantity">Quantity</label>
+                  <input class="form-control" id="foodQuantity" name="quantity" type="number" min="0.01" max="99999999" step="0.01" required>
+                  <div class="invalid-feedback">Enter a quantity greater than zero.</div>
+                </div>
+                <div class="col-sm-6 col-md-4">
+                  <label class="form-label" for="foodUnit">Unit</label>
+                  <select class="form-select" id="foodUnit" name="unit" required>
+                    <option value="">Choose a unit</option>
+                    <option value="servings">Servings</option>
+                    <option value="portions">Portions</option>
+                    <option value="kg">Kilograms</option>
+                    <option value="g">Grams</option>
+                    <option value="boxes">Boxes</option>
+                    <option value="trays">Trays</option>
+                    <option value="packages">Packages</option>
+                    <option value="liters">Liters</option>
+                  </select>
+                  <div class="invalid-feedback">Choose a quantity unit.</div>
+                </div>
+              </div>
+
+              <div class="form-section-title form-section-spaced"><span>02</span><div><h3>Timing and pickup</h3><p>Share when the food was prepared and when it should be collected.</p></div></div>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label" for="preparationTime">Preparation date and time</label>
+                  <input class="form-control" id="preparationTime" name="preparation_time" type="datetime-local" required>
+                  <div class="invalid-feedback">Enter a valid preparation date and time.</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="pickupDeadline">Pickup deadline</label>
+                  <input class="form-control" id="pickupDeadline" name="pickup_deadline" type="datetime-local" required>
+                  <div class="invalid-feedback">The pickup deadline must be after preparation.</div>
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="pickupAddress">Pickup address</label>
+                  <input class="form-control" id="pickupAddress" name="pickup_address" maxlength="500" required>
+                  <div class="invalid-feedback">Enter the pickup address.</div>
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="handlingInstructions">Storage and handling instructions</label>
+                  <textarea class="form-control" id="handlingInstructions" name="handling_instructions" maxlength="2000" rows="2" required></textarea>
+                  <div class="invalid-feedback">Add safe storage or handling instructions.</div>
+                </div>
+              </div>
+
+              <div class="form-section-title form-section-spaced"><span>03</span><div><h3>Add a food photo <span class="optional-label">Optional</span></h3><p>JPG, PNG, or WEBP. Maximum 10 MB by default.</p></div></div>
+              <div class="image-upload-row">
+                <label class="image-upload-control" for="foodImage">
+                  <input id="foodImage" name="image" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" data-food-image>
+                  <span class="image-upload-icon"><i class="bi bi-cloud-arrow-up" aria-hidden="true"></i></span>
+                  <span><strong>Choose a food photo</strong><small>JPG, PNG, or WEBP</small></span>
+                  <span class="btn btn-soft image-choose-button">Browse</span>
+                </label>
+                <div class="image-preview" data-image-preview hidden>
+                  <img data-image-preview-img alt="Selected food donation preview">
+                  <button class="image-remove-button" type="button" data-remove-image aria-label="Remove selected image"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+                </div>
+              </div>
+              <div class="ai-analyzer-actions">
+                <button class="btn btn-soft ai-analyze-button" type="button" data-analyze-image aria-busy="false">
+                  <i class="bi bi-stars me-2" aria-hidden="true"></i>
+                  <span data-analyze-label>Analyze Food Image</span>
+                </button>
+              </div>
+              <div class="ai-analysis-status" data-ai-status role="status" aria-live="polite" hidden></div>
+              <section class="ai-suggestion-panel" data-ai-panel aria-labelledby="ai-suggestion-heading" hidden>
+                <div class="ai-suggestion-heading">
+                  <div>
+                    <p class="dashboard-overline">AI ESTIMATE</p>
+                    <h3 id="ai-suggestion-heading">Review suggestions</h3>
+                  </div>
+                  <button class="btn btn-forest btn-sm-rounded" type="button" data-apply-suggestions>
+                    <i class="bi bi-check2 me-2" aria-hidden="true"></i>Apply Suggestions
+                  </button>
+                </div>
+                <p class="ai-safety-warning">
+                  AI suggestions are estimates based on the image only. AI cannot verify food freshness, safety, ingredients, allergens, or storage conditions. The restaurant must verify all food details and handling conditions before donating.
+                </p>
+                <dl class="ai-suggestion-grid">
+                  <div><dt>Food name</dt><dd data-ai-food-name>Not estimated</dd></div>
+                  <div><dt>Category</dt><dd data-ai-category>Not estimated</dd></div>
+                  <div><dt>Description</dt><dd data-ai-description>Not estimated</dd></div>
+                  <div><dt>Estimated quantity</dt><dd data-ai-quantity>Not estimated</dd></div>
+                  <div><dt>Handling suggestions</dt><dd data-ai-handling>Not estimated</dd></div>
+                  <div><dt>Confidence / uncertainty</dt><dd data-ai-confidence>Not available</dd></div>
+                  <div><dt>Uncertainty notes</dt><dd data-ai-uncertainty>None provided</dd></div>
+                </dl>
+              </section>
+
+              <div class="form-actions">
+                <button class="btn btn-soft" type="button" data-cancel-edit hidden>Cancel edit</button>
+                <button class="btn btn-forest btn-sm-rounded donation-submit" type="submit" data-donation-submit>
+                  <span data-submit-label>Publish donation</span><i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <section class="dashboard-view" data-panel="donations" hidden>
+            <div class="dashboard-section-heading">
+              <div><p class="dashboard-overline">YOUR FOOD RESCUE LIST</p><h2>My donations</h2></div>
+              <button class="btn btn-forest btn-sm-rounded" type="button" data-nav="create"><i class="bi bi-plus-lg me-2" aria-hidden="true"></i>New donation</button>
+            </div>
+            <div class="donation-toolbar dashboard-panel">
+              <label class="donation-search">
+                <i class="bi bi-search" aria-hidden="true"></i>
+                <span class="visually-hidden">Search donations</span>
+                <input type="search" placeholder="Search your donations..." data-search>
+              </label>
+              <label class="status-filter">
+                <span>Status</span>
+                <select class="form-select" data-status-filter aria-label="Filter donations by status">
+                  <option value="all">All statuses</option>
+                  <option value="available">Available</option>
+                  <option value="matched">Matched</option>
+                  <option value="accepted">Accepted</option>
+                  <option value="volunteer_assigned">Volunteer assigned</option>
+                  <option value="picked_up">Picked up</option>
+                  <option value="delivered">Delivered</option>
+                  <option value="expired">Expired</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+              </label>
+              <button class="btn btn-soft donation-refresh" type="button" data-refresh aria-label="Refresh donations">
+                <i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span>Refresh</span>
+              </button>
+            </div>
+            <div class="donation-list" data-donation-list></div>
+            <div class="dashboard-empty" data-donations-empty hidden>
+              <span><i class="bi bi-basket2" aria-hidden="true"></i></span>
+              <h3 data-empty-heading>No donations yet</h3>
+              <p data-empty-description>Your food donations will appear here once you create one.</p>
+              <button class="btn btn-forest btn-sm-rounded" type="button" data-nav="create">Create a donation</button>
+            </div>
+          </section>
+
+          <section class="dashboard-view" data-panel="profile" hidden>
+            <div class="dashboard-section-heading">
+              <div><p class="dashboard-overline">YOUR RESTAURANT</p><h2>Profile</h2></div>
+            </div>
+            <div class="profile-panel dashboard-panel">
+              <div class="profile-heading">
+                <span class="profile-icon"><i class="bi bi-shop" aria-hidden="true"></i></span>
+                <div><p class="dashboard-overline">RESTAURANT ORGANIZATION</p><h3 data-profile-name>Restaurant</h3></div>
+              </div>
+              <dl class="profile-details">
+                <div><dt>Pickup address</dt><dd data-profile-address>—</dd></div>
+                <div><dt>City and state</dt><dd data-profile-city>—</dd></div>
+                <div><dt>Postal code</dt><dd data-profile-pincode>—</dd></div>
+                <div><dt>Contact number</dt><dd data-profile-contact>—</dd></div>
+                <div><dt>Account owner</dt><dd data-profile-owner>—</dd></div>
+                <div><dt>Email</dt><dd data-profile-email>—</dd></div>
+              </dl>
+              <p class="profile-note"><i class="bi bi-info-circle me-2" aria-hidden="true"></i>Profile editing is not available in this step.</p>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/runtime-config.js?v=20261212"></script>
+    <script src="../js/config.js?v=20261212"></script>
+    <script src="../js/api.js?v=20261212"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/restaurant.js"></script>
+  </body>
+</html>

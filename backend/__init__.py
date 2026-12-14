@@ -1,0 +1,1 @@
+"""FoodRescue AI backend package."""

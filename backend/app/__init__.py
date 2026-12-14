@@ -1,0 +1,1 @@
+"""FoodRescue AI application package."""

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Volunteer Dashboard — FoodRescue AI</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+  <link href="../css/restaurant.css" rel="stylesheet">
+  <link href="../css/volunteer.css" rel="stylesheet">
+  <link href="../css/responsive.css" rel="stylesheet">
+</head>
+<body class="volunteer-dashboard">
+  <div class="volunteer-loading" data-loading>Checking your volunteer account...</div>
+  <div class="volunteer-app" data-app hidden>
+    <aside class="volunteer-sidebar" data-sidebar>
+      <a class="brand-lockup dashboard-brand" href="../index.html">
+        <span class="brand-mark"><i class="bi bi-recycle"></i></span><span class="brand-name">FoodRescue<span>AI</span></span>
+      </a>
+      <div class="sidebar-label">VOLUNTEER SPACE</div>
+      <nav class="dashboard-nav">
+        <button class="dashboard-nav-link is-active" data-nav="overview"><i class="bi bi-grid-1x2"></i><span>Overview</span></button>
+        <button class="dashboard-nav-link" data-nav="available"><i class="bi bi-truck"></i><span>Available Tasks</span></button>
+        <button class="dashboard-nav-link" data-nav="assigned"><i class="bi bi-box-seam"></i><span>My Deliveries</span></button>
+        <button class="dashboard-nav-link" data-nav="completed"><i class="bi bi-check2-circle"></i><span>Completed</span></button>
+        <button class="dashboard-nav-link" data-nav="profile"><i class="bi bi-person"></i><span>Profile</span></button>
+        <button class="dashboard-nav-link dashboard-logout" data-logout><i class="bi bi-box-arrow-right"></i><span>Logout</span></button>
+      </nav>
+    </aside>
+    <main class="volunteer-main">
+      <header class="dashboard-header">
+        <div class="dashboard-header-start">
+          <button class="sidebar-toggle" data-sidebar-toggle><i class="bi bi-list"></i></button>
+          <div><p class="dashboard-overline">VOLUNTEER DASHBOARD</p><h1 data-volunteer-name>Volunteer</h1></div>
+        </div>
+        <button class="header-logout" data-logout><i class="bi bi-box-arrow-right"></i> Log out</button>
+      </header>
+      <div class="dashboard-content">
+        <div class="dashboard-alert" data-alert role="status" hidden></div>
+        <section data-panel="overview">
+          <div class="dashboard-section-heading"><div><p class="dashboard-overline">YOUR IMPACT</p><h2>Delivery overview</h2></div><button class="btn btn-soft" data-refresh><i class="bi bi-arrow-clockwise me-2"></i>Refresh</button></div>
+          <div class="volunteer-grid">
+            <article class="volunteer-card"><span>Available tasks</span><strong data-stat-available>0</strong></article>
+            <article class="volunteer-card"><span>Assigned</span><strong data-stat-assigned>0</strong></article>
+            <article class="volunteer-card"><span>In progress</span><strong data-stat-progress>0</strong></article>
+            <article class="volunteer-card"><span>Completed</span><strong data-stat-completed>0</strong></article>
+          </div>
+        </section>
+        <section data-panel="available" hidden><div class="dashboard-section-heading"><div><p class="dashboard-overline">READY TO RESCUE</p><h2>Available delivery tasks</h2></div></div></section>
+        <section data-panel="assigned" hidden><div class="dashboard-section-heading"><div><p class="dashboard-overline">YOUR ROUTE</p><h2>My assigned deliveries</h2></div></div></section>
+        <section data-panel="completed" hidden><div class="dashboard-section-heading"><div><p class="dashboard-overline">DELIVERED</p><h2>Completed deliveries</h2></div></div></section>
+        <section data-panel="profile" hidden><div class="dashboard-section-heading"><div><p class="dashboard-overline">YOUR ACCOUNT</p><h2>Volunteer profile</h2></div></div><article class="dashboard-panel" data-profile></article></section>
+        <div class="task-grid" data-task-list></div>
+      </div>
+    </main>
+  </div>
+  <div class="task-modal-backdrop" data-modal hidden><article class="task-modal" data-modal-body></article></div>
+  <script src="../js/runtime-config.js?v=20261212"></script>
+  <script src="../js/config.js?v=20261212"></script>
+  <script src="../js/api.js?v=20261212"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/volunteer.js"></script>
+</body>
+</html>

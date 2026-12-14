@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NGO Dashboard — FoodRescue AI</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+  <link href="../css/restaurant.css" rel="stylesheet">
+  <link href="../css/ngo.css" rel="stylesheet">
+  <link href="../css/responsive.css" rel="stylesheet">
+</head>
+<body class="ngo-dashboard">
+  <div class="ngo-loading" data-loading>Checking your NGO account...</div>
+  <div class="ngo-app" data-app hidden>
+    <aside class="ngo-sidebar" data-sidebar>
+      <a class="brand-lockup dashboard-brand" href="../index.html">
+        <span class="brand-mark"><i class="bi bi-recycle"></i></span>
+        <span class="brand-name">FoodRescue<span>AI</span></span>
+      </a>
+      <div class="sidebar-label">NGO SPACE</div>
+      <nav class="dashboard-nav">
+        <button class="dashboard-nav-link is-active" data-nav="overview"><i class="bi bi-grid-1x2"></i><span>Overview</span></button>
+        <button class="dashboard-nav-link" data-nav="available"><i class="bi bi-basket"></i><span>Available Food</span></button>
+        <button class="dashboard-nav-link" data-nav="matched"><i class="bi bi-stars"></i><span>Smart Matches</span></button>
+        <button class="dashboard-nav-link" data-nav="accepted"><i class="bi bi-check2-circle"></i><span>Accepted</span></button>
+        <button class="dashboard-nav-link" data-nav="profile"><i class="bi bi-building"></i><span>Organization Profile</span></button>
+        <button class="dashboard-nav-link dashboard-logout" data-logout><i class="bi bi-box-arrow-right"></i><span>Logout</span></button>
+      </nav>
+    </aside>
+    <button class="dashboard-backdrop" data-sidebar-close hidden></button>
+    <main class="ngo-main">
+      <header class="dashboard-header">
+        <div class="dashboard-header-start">
+          <button class="sidebar-toggle" data-sidebar-toggle><i class="bi bi-list"></i></button>
+          <div><p class="dashboard-overline">NGO DASHBOARD</p><h1 data-ngo-name>NGO</h1></div>
+        </div>
+        <button class="header-logout" data-logout><i class="bi bi-box-arrow-right"></i> Log out</button>
+      </header>
+      <div class="dashboard-content">
+        <div class="dashboard-alert" data-alert role="status" hidden></div>
+        <section data-panel="overview">
+          <div class="dashboard-section-heading"><div><p class="dashboard-overline">YOUR IMPACT</p><h2>NGO overview</h2></div><button class="btn btn-soft" data-refresh><i class="bi bi-arrow-clockwise me-2"></i>Refresh</button></div>
+          <div class="ngo-grid">
+            <article class="ngo-card"><span>Available</span><strong data-stat-available>0</strong></article>
+            <article class="ngo-card"><span>Smart matches</span><strong data-stat-matched>0</strong></article>
+            <article class="ngo-card"><span>Accepted</span><strong data-stat-accepted>0</strong></article>
+            <article class="ngo-card"><span>Active</span><strong data-stat-active>0</strong></article>
+            <article class="ngo-card"><span>Delivered</span><strong data-stat-delivered>0</strong></article>
+          </div>
+        </section>
+        <section data-panel="available" hidden>
+          <div class="dashboard-section-heading"><div><p class="dashboard-overline">FOOD NEAR YOU</p><h2>Available donations</h2></div></div>
+        </section>
+        <section data-panel="matched" hidden>
+          <div class="dashboard-section-heading"><div><p class="dashboard-overline">DETERMINISTIC MATCHES</p><h2>Smart matched donations</h2></div></div>
+        </section>
+        <section data-panel="accepted" hidden>
+          <div class="dashboard-section-heading"><div><p class="dashboard-overline">TRACK YOUR RESCUES</p><h2>Accepted donations</h2></div></div>
+        </section>
+        <section data-panel="profile" hidden>
+          <div class="dashboard-section-heading"><div><p class="dashboard-overline">ORGANIZATION</p><h2>NGO profile</h2></div></div>
+          <article class="dashboard-panel" data-profile></article>
+        </section>
+        <div class="ngo-toolbar" data-toolbar>
+          <input class="form-control" data-search placeholder="Search food or location">
+          <select class="form-select" data-category><option value="">All categories</option><option value="prepared_meals">Prepared meals</option><option value="bakery">Bakery</option><option value="produce">Produce</option><option value="dairy">Dairy</option><option value="packaged">Packaged</option><option value="other">Other</option></select>
+          <input class="form-control" data-location placeholder="Location">
+          <input class="form-control" data-deadline type="datetime-local" title="Pickup deadline no later than">
+        </div>
+        <div class="ngo-donation-grid" data-donation-list></div>
+      </div>
+    </main>
+  </div>
+  <div class="ngo-modal-backdrop" data-modal-backdrop hidden>
+    <article class="ngo-modal">
+      <img class="ngo-modal-image" data-modal-image alt="Donation food" hidden>
+      <div class="ngo-modal-body" data-modal-body></div>
+    </article>
+  </div>
+  <script src="../js/runtime-config.js?v=20261212"></script>
+  <script src="../js/config.js?v=20261212"></script>
+  <script src="../js/api.js?v=20261212"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/ngo.js"></script>
+</body>
+</html>

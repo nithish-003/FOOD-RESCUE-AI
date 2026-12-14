@@ -1,0 +1,35 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# Private uploaded files (keep the directory marker)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Tests and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE and operating system files
+.idea/
+.vscode/
+.sf/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
